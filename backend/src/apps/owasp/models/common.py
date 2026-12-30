@@ -329,11 +329,12 @@ class RepositoryBasedEntityModel(models.Model):
         if not tags:
             return []
 
-        return (
-            [tag.strip(", ") for tag in tags.split("," if "," in tags else " ")]
-            if isinstance(tags, str)
-            else tags
-        )
+        if not isinstance(tags, str):
+            return tags
+
+        stripped_tags = (tag.strip(", ") for tag in tags.split("," if "," in tags else " "))
+
+        return [tag for tag in stripped_tags if tag]
 
     def sync_leaders(self, leaders_emails):
         """Sync Leaders data.

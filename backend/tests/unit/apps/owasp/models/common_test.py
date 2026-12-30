@@ -349,6 +349,8 @@ Release Notes: https://github.com/OWASP/www-project-machine-learning-security-to
         [
             ("tag1 tag2 tag3", ["tag1", "tag2", "tag3"]),
             ("tag1, tag2, tag3", ["tag1", "tag2", "tag3"]),
+            ("tag1 tag2  tag3", ["tag1", "tag2", "tag3"]),
+            ("tag1, tag2,, tag3,", ["tag1", "tag2", "tag3"]),
             (["tag1", "tag2", "tag3"], ["tag1", "tag2", "tag3"]),
             ("", []),
             ([], []),
